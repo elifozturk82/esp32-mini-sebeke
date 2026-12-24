@@ -9,3 +9,6 @@ kapatan (yük atma) bir Wokwi simülasyonu.
 - Güneş paneli potansiyometre ile temsil edilir
 
 [Simülasyonu çalıştır](https://wokwi.com/projects/484131151138772993)
+
+## Görsel
+![Devre](devre.png)
