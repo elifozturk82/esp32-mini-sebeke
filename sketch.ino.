@@ -1,0 +1,41 @@
+#include <LiquidCrystal_I2C.h>
+LiquidCrystal_I2C lcd(0x27, 16, 2);
+
+
+bool hastane = false, ev = false, sokak = false;
+
+bool karar(bool acik, int guc, int sinir) {
+  if (guc > sinir + 5) return true;
+  if (guc < sinir - 5) return false;
+  return acik;  // arada kalirsa degistirme
+}
+
+void setup() {
+    lcd.init();
+  lcd.backlight();
+
+
+  Serial.begin(115200);
+  pinMode(19, OUTPUT);
+  pinMode(18, OUTPUT);
+  pinMode(5, OUTPUT);
+}
+
+void loop() {
+  int guc = map(analogRead(34), 0, 4095, 0, 100);
+
+  hastane = karar(hastane, guc, 10);
+  ev = karar(ev, guc, 40);
+  sokak = karar(sokak, guc, 70);
+
+  digitalWrite(19, hastane);
+  digitalWrite(18, ev);
+  digitalWrite(5, sokak);
+
+  Serial.println("Guc: %" + String(guc) + "  Ev: " + String(ev));
+    lcd.setCursor(0, 0);
+  lcd.print("Guc: %" + String(guc) + "   ");
+  lcd.setCursor(0, 1);
+  lcd.print("H:" + String(hastane) + " E:" + String(ev) + " S:" + String(sokak));
+  delay(200);
+}
